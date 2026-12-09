@@ -1,0 +1,54 @@
+/* 设计令牌，取自 assets/logo 的品牌规范：深海底色 + 天空蓝 + 沙色 */
+page {
+  --color-bg: #f2f6fa;
+  --color-surface: #ffffff;
+  --color-text: #0b1624;
+  --color-text-secondary: #55707f;
+  --color-text-tertiary: #8fa3af;
+  --color-primary: #0b1624;
+  --color-primary-soft: #16465f;
+  --color-accent: #38bdf8;
+  --color-accent-strong: #0ea5e9;
+  --color-sand: #e0c28f;
+  --color-border: #dbe6ee;
+
+  --font-size-xs: 22rpx;
+  --font-size-sm: 24rpx;
+  --font-size-base: 28rpx;
+  --font-size-lg: 32rpx;
+  --font-size-xl: 40rpx;
+  --font-size-display: 64rpx;
+
+  --space-1: 8rpx;
+  --space-2: 16rpx;
+  --space-3: 24rpx;
+  --space-4: 32rpx;
+  --space-5: 48rpx;
+  --space-6: 64rpx;
+
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.section-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}

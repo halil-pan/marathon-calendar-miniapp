@@ -1,0 +1,24 @@
+{
+  "name": "marathon-calendar-miniapp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "微信小程序：马拉松赛事日历与倒计时",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:project": "node scripts/check-project.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm run check:project"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "miniprogram-api-typings": "^5.3.1",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

@@ -1,0 +1,15 @@
+<view class="page">
+  <app-nav-bar title="我的倒计时" />
+  <view class="content">
+    <view class="empty">
+      <text class="empty__title">还没有倒计时</text>
+      <text class="empty__hint">在赛事详情页点击「加入倒计时」后，会出现在这里。</text>
+    </view>
+    <view class="card">
+      <text class="section-title">待实现</text>
+      <view class="feature-list">
+        <text wx:for="{{plannedFeatures}}" wx:key="*this" class="feature-list__item">· {{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>

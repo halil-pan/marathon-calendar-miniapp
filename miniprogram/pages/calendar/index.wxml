@@ -1,0 +1,16 @@
+<view class="page">
+  <app-nav-bar title="赛事日历" />
+  <view class="content">
+    <view class="card">
+      <text class="card__eyebrow">当前月份</text>
+      <text class="card__title">{{monthLabel}}</text>
+      <text class="card__hint">工程骨架占位页，赛事数据接入后在此渲染月历。</text>
+    </view>
+    <view class="card">
+      <text class="section-title">待实现</text>
+      <view class="feature-list">
+        <text wx:for="{{plannedFeatures}}" wx:key="*this" class="feature-list__item">· {{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>

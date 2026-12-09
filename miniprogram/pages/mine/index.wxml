@@ -1,0 +1,12 @@
+<view class="page">
+  <app-nav-bar title="我的" />
+  <view class="content">
+    <view class="card">
+      <text class="section-title">待实现</text>
+      <view class="feature-list">
+        <text wx:for="{{plannedFeatures}}" wx:key="*this" class="feature-list__item">· {{item}}</text>
+      </view>
+    </view>
+    <text class="footer">v0.1.0 · 工程骨架</text>
+  </view>
+</view>
