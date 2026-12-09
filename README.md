@@ -47,8 +47,9 @@ miniprogram/
 docs/
   tech-stack.md               技术选型决策
   data-sources/               赛事数据来源调研（Issue #2）
-  design/                     信息架构与设计规范（Issue #3）
-prototype/                    可点击 HTML 原型（非生产代码）
+  design/                     信息架构、流程、页面规格、高保真截图（Issue #3）
+    screenshots/              高保真截图
+prototype/index.html          可点击 HTML 原型（非生产代码，直开浏览器）
 assets/logo/                  图标母版与品牌规范
 scripts/check-project.mjs     工程结构校验
 ```
@@ -61,7 +62,15 @@ scripts/check-project.mjs     工程结构校验
 | [#2](https://github.com/halil-pan/marathon-calendar-miniapp/issues/2) | 调研马拉松赛事信息公开数据源并沉淀到 `docs/` | 🚧   |
 | [#3](https://github.com/halil-pan/marathon-calendar-miniapp/issues/3) | 设计初版交互原型（日历 / 详情 / 倒计时）     | 🚧   |
 
-下一步（待开 issue）：赛事数据接入与本地存储、倒计时业务逻辑、订阅消息提醒。
+## 原型
+
+直接用浏览器打开 [`prototype/index.html`](./prototype/index.html)：3 个 tab 可点击，点赛事卡片进详情，点「加入倒计时」看联动，右上角可切「总览」看全部 6 屏。
+
+## 下一步（待开 issue）
+
+- 赛事数据接入：把 `docs/data-sources/` 的结论变成 `races.json` 构建产物
+- 倒计时业务逻辑：`utils/date.ts` 已就绪，缺存储层与状态迁移
+- 订阅消息提醒：需要服务端，当前无后端
 
 ## 文档
 
