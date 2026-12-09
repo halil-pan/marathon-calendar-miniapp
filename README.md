@@ -21,11 +21,12 @@ npm ci
 ## 工程校验
 
 ```sh
-npm run verify   # typecheck + lint + format:check + 结构校验
+npm run verify        # typecheck + lint + format:check + 结构校验
 npm run typecheck
 npm run lint:fix
 npm run format
-npm run check:project   # app.json / 页面四件套 / 组件引用 / WXML 闭合
+npm run check:project # app.json / 页面四件套 / 组件引用 / tabBar 图标 / WXML 闭合
+npm run build:tabbar  # 从 assets/tabbar/*.svg 生成 81×81 tabBar 图标（需 rsvg-convert）
 ```
 
 `npm run check:project` 是为了弥补「CI 里没有开发者工具」这个缺口，详见 [docs/tech-stack.md](./docs/tech-stack.md)。
@@ -36,6 +37,7 @@ npm run check:project   # app.json / 页面四件套 / 组件引用 / WXML 闭�
 miniprogram/
   app.{json,ts,wxss}          小程序入口
   sitemap.json
+  assets/tabbar/              tabBar 图标（构建产物，源文件在 assets/tabbar/*.svg）
   components/app-nav-bar/     自定义导航栏（Skyline 不支持原生导航栏）
   pages/
     calendar/                 赛事日历（Tab 1）
@@ -45,9 +47,11 @@ miniprogram/
   utils/date.ts               日期与剩余天数计算（纯函数）
   typings/                    全局类型
 docs/
+  decisions.md                决策日志
   tech-stack.md               技术选型决策
   data-sources/               赛事数据来源调研（Issue #2）
   design/                     信息架构、流程、页面规格、高保真截图（Issue #3）
+    icon-spec.md              tabBar 图标规范
     screenshots/              高保真截图
 prototype/index.html          可点击 HTML 原型（非生产代码，直开浏览器）
 assets/logo/                  图标母版与品牌规范

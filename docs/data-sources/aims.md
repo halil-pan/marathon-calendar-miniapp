@@ -93,6 +93,97 @@ Disallow: /
 
 **备用 / 交叉校验**。技术上是最省事的结构化源（标准 `.ics` + 官网 URL），但中国覆盖太薄，且 robots 与订阅入口存在冲突，需先取得许可。
 
+---
+
+## 如何申请许可
+
+### 先弄清楚：AIMS 是什么
+
+**AIMS = Association of International Marathons and Distance Races**（国际马拉松及路跑协会），1982 年成立，总部在**雅典奥林匹克体育中心**。它不是一个发牌机构，而是一个**赛事组织者协会**：
+
+- 成员是**赛事本身**（400+ 场，全球），不是跑者；
+- 做的事：维护成员名录与赛历、办世界大会、发季刊《Distance Running》、给赛事提供丈量/计时等技术标准与认证；
+- 它**不**认定赛事等级（那是世界田联的 Label），也**不**管报名。
+
+所以对本项目的价值只有一条：**它手里有一份「成员赛事的官方日历」**，而且这份日历直接提供标准 iCalendar 订阅。
+
+### 联系谁（2026-12-09 实测）
+
+| 角色                                | 人          | 邮箱                                     |
+| ----------------------------------- | ----------- | ---------------------------------------- |
+| General Secretary（秘书长，决策人） | Renna Nelis | `generalsecretary@aims-worldrunning.org` |
+| Communications（网站与刊物负责人）  | Gary Friar  | `gary@distancerunning.co.uk`             |
+
+地址：AIMS Headquarters, OACA Olympic Complex, Av Spyros Louis, Athens, Greece。站点由 Distance Running Limited 维护（`aims-worldrunning.org/contact-us.html`）。
+
+### 谈判筹码：他们自己邀请订阅
+
+AIMS 在首页、日历页、联系页三处都写着：
+
+> You can subscribe to the AIMS calendar in your calendaring application of choice… Simply add `webcal://aims-worldrunning.org/events.ics` to your calendar app.
+
+也就是说**面向个人用户订阅是明确鼓励的**。你要做的不是「要一个特权」，而是说明「我们是一个第三方应用，需要以程序化方式读取这个已公开的订阅源」，把灰色地带变成白纸黑字。
+
+### 申请邮件要讲清楚的 5 件事
+
+谈到这类数据授权，对方真正关心的是这几条，邮件里一次性说清，往返次数最少：
+
+1. **读什么**：只读 `events.ics`（或 `calendar.html`），不读 `/downloads`、`/members` 等 Disallow 路径；
+2. **存什么**：只存事实字段（赛事名、日期、国别、官网 URL），**不复制**描述、图片、联系方式（`.ics` 的 `DESCRIPTION` 里有个人邮箱电话，明确声明会丢弃）；
+3. **怎么用**：免费提供给跑者查看赛历与设置倒计时；**不卖数据、不做报名代理**；
+4. **怎么署名**：App 内「数据来源」页标注 AIMS 并回链 `aims-worldrunning.org`，每次抓取的快照注明抓取时间；
+5. **频率与退路**：赛季级频率（每年几次，不日抓），请求头带可识别 UA 与联系方式；若被拒，承诺立即停止并删除已存数据。
+
+### 邮件模板
+
+```text
+To: generalsecretary@aims-worldrunning.org
+Cc: gary@distancerunning.co.uk
+Subject: Permission request: reading the AIMS race calendar (events.ics) in a runner-facing app
+
+Dear Ms. Nelis,
+
+I maintain a small WeChat mini program that helps runners browse upcoming races and keep a
+countdown to the ones they plan to enter. It is free, does not sell data, and does not offer
+race registration.
+
+We would like to display AIMS member race dates, and the AIMS calendar page invites users to
+subscribe to webcal://aims-worldrunning.org/events.ics. Before using it programmatically we
+would like your written permission, on these terms:
+
+1. We read only events.ics (and, for cross-checking, calendar.html). We do not fetch
+   /downloads, /members or any other path disallowed by robots.txt.
+2. We store only factual fields: race name, date, country and the official website URL.
+   We discard DESCRIPTION entirely, because it contains organiser personal contact details.
+3. Usage is free for end users. No resale, no advertising use of the calendar, no registration
+   or booking service.
+4. We credit AIMS with a link back to aims-worldrunning.org in the app's "data sources" page,
+   and show the fetch date next to the data.
+5. We refresh only a few times per season, from a server with an identifiable User-Agent and a
+   contact address. If this is not acceptable we will stop immediately and delete stored data
+   and you have our word on that.
+
+Could you confirm whether this is acceptable, or point us to your preferred arrangement
+(for example a commercial licence or a different feed)?
+
+Kind regards,
+<name> — <email> — <app name and link>
+```
+
+### 三种可能结果与应对
+
+| 回复                                   | 应对                                                                                                                              |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **同意**（最常见是「可以，但请署名」） | 把回信原文存档（`docs/data-sources/aims-consent.md`），按约定频率抓取；在「我的」页加署名与回链                                   |
+| **要求付费 / 签协议**                  | 评估单价；世界田联那 341 场已经覆盖了国际标牌赛，AIMS 的增量主要是**非标牌但成员**的赛事，中国只有 6 场——付费优先级很低，可以暂缓 |
+| **拒绝 / 不回信**                      | 保持人工参考：只把它当校对源，不写自动采集。这也正是当前 `decisions.md` 里的默认处置                                              |
+
+### 现在要不要发
+
+建议**等首版上线前再发**。理由：邮件里要写清「App 名称 + 链接 + 数据来源页样式」，现在这些都还没有；而且就算明天拿到许可，首版的赛事数据也还没接入，提前拿许可只是空转。
+
+---
+
 ## 复现
 
 ```sh

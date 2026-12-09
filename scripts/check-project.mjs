@@ -165,6 +165,13 @@ function main() {
       fail(appJsonPath, `tabBar 中的 ${item.pagePath} 未在 pages 中声明`)
     }
     if (!item.text) warn(appJsonPath, `tabBar 中 ${item.pagePath} 缺少 text`)
+    for (const key of ['iconPath', 'selectedIconPath']) {
+      const rel = item[key]
+      if (!rel) continue
+      if (!existsSync(join(MINIPROGRAM_ROOT, rel))) {
+        fail(appJsonPath, `tabBar 的 ${key} 指向不存在的文件 ${rel}`)
+      }
+    }
   }
 
   if (appJson.renderer === 'skyline' && appJson.window?.navigationStyle !== 'custom') {

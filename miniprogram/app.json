@@ -13,14 +13,29 @@
     "navigationBarTextStyle": "black"
   },
   "tabBar": {
-    "color": "#8A8F99",
-    "selectedColor": "#111827",
+    "color": "#8FA3AF",
+    "selectedColor": "#0B1624",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [
-      { "pagePath": "pages/calendar/index", "text": "日历" },
-      { "pagePath": "pages/countdown/index", "text": "倒计时" },
-      { "pagePath": "pages/mine/index", "text": "我的" }
+      {
+        "pagePath": "pages/calendar/index",
+        "text": "日历",
+        "iconPath": "assets/tabbar/calendar.png",
+        "selectedIconPath": "assets/tabbar/calendar-active.png"
+      },
+      {
+        "pagePath": "pages/countdown/index",
+        "text": "倒计时",
+        "iconPath": "assets/tabbar/countdown.png",
+        "selectedIconPath": "assets/tabbar/countdown-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/tabbar/mine.png",
+        "selectedIconPath": "assets/tabbar/mine-active.png"
+      }
     ]
   },
   "style": "v2",

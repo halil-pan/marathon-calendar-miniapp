@@ -1,0 +1,8 @@
+<!-- tabBar · 倒计时。24 网格，描边 1.8，颜色由构建脚本注入（currentColor） -->
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="81" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.8"
+     stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="13.4" r="8" />
+  <path d="M12 9.2v4.4l3 1.8" />
+  <path d="M9.2 2.6h5.6" />
+</svg>

@@ -13,6 +13,6 @@
 
 ## 阅读顺序
 
-1. 想改代码：`tech-stack.md` → `README.md`
+1. 想改代码：`decisions.md` → `tech-stack.md` → `README.md`
 2. 想知道赛事数据从哪来：`data-sources/README.md` → 各来源文档
 3. 想改界面：`design/README.md` → `design/ia.md` → 原型
